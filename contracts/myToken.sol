@@ -8,4 +8,8 @@ contract MyToken{
 
     uint256 public totalSupply;
 
+    mapping(address => uint) public balanceOf;
+
+    event Transfer(address indexed from, address indexed to, uint indexed value);
+
 }
