@@ -3,8 +3,8 @@ const { expect } = require("chai");
 describe("Count", function () {
   let Counter, count, owner, user;
 
-  beforeEach(async () => {
-    [owner, user] = ethers.getSigners();
+  beforeEach(async function () {
+    [owner, user] = await ethers.getSigners();
     Counter = await ethers.getContractFactory("Count");
     count = await Counter.deploy(4);
     count.waitForDeployment();
@@ -32,10 +32,19 @@ describe("Count", function () {
     );
   });
 
-  it("shows event data manually", async function () {
-    const tx = await counter.increment();
-    const receipt = await tx.wait();
+//   it("emits event on increment", async function () {
+//     await expect(count.increment())
+//       .to.emit(count, "incremented")
+//       .withArgs(5);
+//   });
 
-    console.log(receipt.logs);
+  it("shows event data manually", async function () {
+    const tx = await count.increment();
+    const tx2 = await count.decrement();
+    const receipt = await tx.wait();
+    const receipt2 = await tx2.wait();
+
+    console.log("increment: ",receipt.logs);
+    console.log("decrement: ",receipt2.logs);
   });
 });
