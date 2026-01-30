@@ -1,20 +1,41 @@
-const { expect } = require("chai")
+const { expect } = require("chai");
 
 describe("Count", function () {
-    let Counter, count
+  let Counter, count, owner, user;
 
-    beforeEach(async () => {
-        Counter = await ethers.getContractFactory("Count")
-        count = await Counter.deploy(4)
-        count.waitForDeployment()
-    })
+  beforeEach(async () => {
+    [owner, user] = ethers.getSigners();
+    Counter = await ethers.getContractFactory("Count");
+    count = await Counter.deploy(4);
+    count.waitForDeployment();
+  });
 
-    it("Should check the initial value", async () => {
-        expect(await count.count()).to.equal(4)
-    })
+  it("set the deployer as owner", async () => {
+    expect(await count.owner()).to.equal(owner.address);
+  });
 
-    it("Should increment the count", async () => {
-        await count.increment()
-        expect(await count.count()).to.equal(9)
-    })
-})
+  it("Should check the initial value", async () => {
+    expect(await count.count()).to.equal(4);
+  });
+
+  it("Should increment the count", async () => {
+    await count.increment();
+    expect(await count.count()).to.equal(5);
+  });
+
+  it("should decrement the count", async () => {
+    const zeroCounter = await Counter.deploy(0);
+    await zeroCounter.waitForDeployment();
+
+    expect(zeroCounter.decrement()).to.be.revertedWith(
+      "Count must be greater than zero",
+    );
+  });
+
+  it("shows event data manually", async function () {
+    const tx = await counter.increment();
+    const receipt = await tx.wait();
+
+    console.log(receipt.logs);
+  });
+});
