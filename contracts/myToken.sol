@@ -5,6 +5,7 @@ contract MyToken{
     string public name = "My Token";
     string public symbol = "MTK";
     uint8 public decimals = 18;
+    
 
     uint256 public totalSupply;
 
