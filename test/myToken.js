@@ -30,4 +30,16 @@ describe("My Token", function () {
       (await token.totalSupply()) - 200n,
     );
   });
+
+  it("emits transfer event", async () => {
+    await expect(token.transfer(user.address, 50))
+      .to.emit(token, "Transfer")
+      .withArgs(owner.address, user.address, 50);
+  });
+
+  it("fails if the sender has insufficient balance", async () => {
+    await expect(
+      token.connect(user).transfer(owner.address, 1),
+    ).to.revertedWith("Not enough Token");
+  });
 });
