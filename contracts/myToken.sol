@@ -2,9 +2,10 @@
 pragma solidity ^0.8.20;
 
 contract MyToken{
-    string public name = "My Token";
-    string public symbol = "MTK";
+    string public name = "Good Token";
+    string public symbol = "GDT";
     uint8 public decimals = 18;
+    address public owner;
     
 
     uint256 public totalSupply;
@@ -19,6 +20,8 @@ contract MyToken{
         balanceOf[msg.sender] = totalSupply;
 
         emit Transfer(address(0), msg.sender, totalSupply);
+        
+        owner = msg.sender;
     }
 
     function transfer(address _to, uint _value) public returns (bool){

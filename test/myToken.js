@@ -15,6 +15,7 @@ describe("My Token", function () {
 
   it("assign the owner balance", async () => {
     const ownerBalance = await token.balanceOf(owner.address);
+    console.log("the owner balance", await token.balanceOf(owner.address));
     expect(await token.totalSupply()).to.equal(ownerBalance);
   });
 
